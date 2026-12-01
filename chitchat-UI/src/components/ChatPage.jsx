@@ -20,6 +20,7 @@ import { getTeamMembers } from "../services/RoomService";
 import { timeAgo } from "../config/helper";
 import '../css/chat-area.css';
 import { GiBinoculars } from "react-icons/gi";
+// import "./Tabs.css";
 
 import {
   // FiBriefcase,
@@ -47,7 +48,7 @@ const ChatPage = () => {
   const [typingUsers, setTypingUsers] = useState([]);
   const [membersOpen, setMembersOpen] = useState(false);
   const activeTypingUser = typingUsers[0] || "";
-const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const [teamMembers, setTeamMembers] = useState([]);
   const [totalMembers, setTotalMembers] = useState(0);
@@ -55,6 +56,10 @@ const [isMenuOpen, setIsMenuOpen] = useState(false);
   const stompClientRef = useRef(null);
   const typingTimeouts = useRef({});
   const chatBoxRef = useRef(null);
+
+  const [activeTab, setActiveTab] = useState("tab1");
+
+
 
   // Redirect if not connected
   useEffect(() => {
@@ -205,18 +210,22 @@ const [isMenuOpen, setIsMenuOpen] = useState(false);
   }, [connected, groupId]);
 
   useEffect(() => {
-  const handleEscape = (event) => {
-    if (event.key === "Escape") {
-      setIsMenuOpen(false);
-    }
-  };
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+      }
+    };
 
-  window.addEventListener("keydown", handleEscape);
+    window.addEventListener("keydown", handleEscape);
 
-  return () => {
-    window.removeEventListener("keydown", handleEscape);
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  const handleTabChange = (tab) => {
+    setActiveTab(tab);
   };
-}, []);
   return (
     <div className="office-chat">
       <header className="office-topbar" >
@@ -227,80 +236,132 @@ const [isMenuOpen, setIsMenuOpen] = useState(false);
           <span>MEETIN</span>
         </a>
 
-<div className="office-topbar__room" aria-label="Current team">
+        <div className="office-topbar__room" aria-label="Current team">
 
-  {/* Desktop View */}
-  <div className="office-topbar__room-desktop">
 
-    <span className="office-topbar__workspace">
-      <FiBriefcase aria-hidden="true" />
-      Team workspace
+          <div className="office-topbar__room" aria-label="Current team">
 
-      <span className="office-topbar__separator">/</span>
+            {/* Desktop View */}
+            <div className="office-topbar__room-desktop">
 
-      <span className="office-topbar__room-id">
-        {groupId}
-      </span>
-    </span>
 
-    <span className="office-topbar__separator">|</span>
 
-    <span className="office-topbar__room-id">
-      Reel N ROLL
-    </span>
+              {/* Tabs Section */}
+              <div className="office-tabs">
 
-    <span className="office-topbar__separator">|</span>
+                <div className="office-tabs__header">
 
-    <span className="office-topbar__room-id office-topbar__post-views">
-      SCROLLS
-      <GiBinoculars />
-    </span>
+                  <button
+                    className={activeTab === "tab1" ? "active" : ""}
+                    onClick={() => handleTabChange("tab1")}
+                  >
+                      {/* <FiBriefcase />                     Team workspace /  {groupId} */}
+                      Chat
+                  </button>
 
-  </div>
+                  <button
+                    className={activeTab === "tab2" ? "active" : ""}
+                    onClick={() => handleTabChange("tab2")}
+                  >
+                    Reel N ROLL
+                  </button>
 
-  {/* Mobile and Tablet Dropdown */}
-  <div className="office-topbar__room-mobile">
+                  <button
+                    className={activeTab === "tab3" ? "active" : ""}
+                    onClick={() => handleTabChange("tab3")}
+                  >
+                    SCROLLS
+                  </button>
 
-    <button
-      type="button"
-      className="office-topbar__dropdown-btn"
-      onClick={() => setIsMenuOpen(prev => !prev)}
-      aria-expanded={isMenuOpen}
-      aria-haspopup="true"
-    >
-      <FiBriefcase />
-      <span>Team workspace</span>
+                </div>
 
-      <FiChevronDown
-        className={isMenuOpen ? "is-open" : ""}
-      />
-    </button>
+              </div>
+              {/* <GiBinoculars /> */}
 
-    {isMenuOpen && (
-      <div className="office-topbar__dropdown-menu">
+            </div>
 
-        <div className="office-topbar__dropdown-item">
-          <FiBriefcase />
-          <span>{groupId}</span>
+          </div>
+
+          {/* Tab Content - Below Topbar */}
+          <div className="office-tabs__content">
+
+            {/* {activeTab === "tab1" && (
+              <div>
+                <h3>Members</h3>
+                <p>Members content here</p>
+              </div>
+            )} */}
+
+            {/* 
+            {activeTab === "tab3" && (
+              <div>
+                <h3>Settings</h3>
+                <p>Settings content here</p>
+              </div>
+            )} */}
+
+          </div>
+
+
+          {/* Mobile and Tablet Dropdown */}
+          <div className="office-topbar__room-mobile">
+
+            <button
+              type="button"
+              className="office-topbar__dropdown-btn"
+              onClick={() => setIsMenuOpen(prev => !prev)}
+              aria-expanded={isMenuOpen}
+              aria-haspopup="true"
+            >
+              <FiBriefcase />
+              <span>Team workspace</span>
+
+              <FiChevronDown
+                className={isMenuOpen ? "is-open" : ""}
+              />
+            </button>
+
+
+
+            {isMenuOpen && (
+              <div className="office-topbar__dropdown-menu">
+
+                <div className="office-tabs">
+
+                  <div className="office-tabs__header_mobile">
+
+                    <button
+                      className={`office-topbar__dropdown-item ${activeTab === "tab1" ? "active" : ""}`}
+                      onClick={() => handleTabChange("tab1")}
+                    >
+                      Chat
+                    </button>
+
+                    <button
+                      className={`office-topbar__dropdown-item ${activeTab === "tab2" ? "active" : ""}`}
+                      onClick={() => handleTabChange("tab2")}
+                    >
+                      Reel N ROLL
+                    </button>
+
+                    <button
+                      className={`office-topbar__dropdown-item ${activeTab === "tab3" ? "active" : ""}`}
+                      onClick={() => handleTabChange("tab3")}
+                    >
+                      SCROLLS
+                    </button>
+
+                  </div>
+
+                </div>
+
+
+              </div>
+            )}
+
+          </div>
+
         </div>
-
-        <div className="office-topbar__dropdown-item">
-          <span>Reel N ROLL</span>
-        </div>
-
-        <div className="office-topbar__dropdown-item">
-          <GiBinoculars />
-          <span>SCROLLS</span>
-        </div>
-
-      </div>
-    )}
-
-  </div>
-
-</div>
-
-
 
         <div className="office-topbar__actions">
           <div className="office-user">
@@ -361,99 +422,121 @@ const [isMenuOpen, setIsMenuOpen] = useState(false);
           </div>
         </aside>
 
-        <section className="office-conversation" aria-label={`Messages in ${groupId}`}>
-          <header className="conversation-header">
-            <div className="conversation-heading">
-              <span className="conversation-heading__icon" aria-hidden="true">
-                <FiHash />
-              </span>
-              <span className="conversation-heading__text">
-                <h1>{groupId}</h1>
-                <span>Team</span>
-              </span>
-            </div>
-            {/* <span className="conversation-kind">TEAM CONVERSATION</span> */}
 
-            <button
-              className="team-members-trigger"
-              type="button"
-              aria-haspopup="dialog"
-              aria-expanded={membersOpen}
-              aria-label={`View ${totalMembers} team members`}
-              onClick={() => setMembersOpen(true)}
-            >
-              <FiUsers aria-hidden="true" />
-              <span>{totalMembers} Team Members</span>
-            </button>
 
-          </header>
+        {activeTab === "tab1" && (
 
-          <div className="conversation-messages" ref={chatBoxRef}>
-            {messages.length === 0 ? (
-              <div className="conversation-empty">
-                <span className="conversation-empty__icon" aria-hidden="true">
-                  <FiMessageSquare />
+
+          <section className="office-conversation" aria-label={`Messages in ${groupId}`}>
+            <header className="conversation-header">
+              <div className="conversation-heading">
+                <span className="conversation-heading__icon" aria-hidden="true">
+                  <FiHash />
                 </span>
-                <h2>Welcome to {groupId}</h2>
-                <p>Your team's conversation starts here.</p>
+                <span className="conversation-heading__text">
+                  <h1>{groupId}</h1>
+                  <span>Team</span>
+                </span>
               </div>
-            ) : (
-              messages.map((message, index) => {
-                const senderInitials = (message.sender || "U")
-                  .trim()
-                  .split(/\s+/)
-                  .slice(0, 2)
-                  .map((part) => part[0]?.toUpperCase())
-                  .join("");
+              {/* <span className="conversation-kind">TEAM CONVERSATION</span> */}
 
-                return (
-                  <article
-                    key={`${message.timeStamp || "message"}-${index}`}
-                    className={`message-row ${message.sender === currentUser ? "message-row--self" : ""}`}
-                  >
-                    <span className="office-avatar office-avatar--message" aria-hidden="true">
-                      {senderInitials}
-                    </span>
-                    <div className="message-main">
-                      <div className="message-meta">
-                        <strong>{message.sender}</strong>
-                        <time>{timeAgo(message.timeStamp)}</time>
+              <button
+                className="team-members-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                aria-expanded={membersOpen}
+                aria-label={`View ${totalMembers} team members`}
+                onClick={() => setMembersOpen(true)}
+              >
+                <FiUsers aria-hidden="true" />
+                <span>{totalMembers} Team Members</span>
+              </button>
+
+            </header>
+
+            <div className="conversation-messages" ref={chatBoxRef}>
+              {messages.length === 0 ? (
+                <div className="conversation-empty">
+                  <span className="conversation-empty__icon" aria-hidden="true">
+                    <FiMessageSquare />
+                  </span>
+                  <h2>Welcome to {groupId}</h2>
+                  <p>Your team's conversation starts here.</p>
+                </div>
+              ) : (
+                messages.map((message, index) => {
+                  const senderInitials = (message.sender || "U")
+                    .trim()
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map((part) => part[0]?.toUpperCase())
+                    .join("");
+
+                  return (
+                    <article
+                      key={`${message.timeStamp || "message"}-${index}`}
+                      className={`message-row ${message.sender === currentUser ? "message-row--self" : ""}`}
+                    >
+                      <span className="office-avatar office-avatar--message" aria-hidden="true">
+                        {senderInitials}
+                      </span>
+                      <div className="message-main">
+                        <div className="message-meta">
+                          <strong>{message.sender}</strong>
+                          <time>{timeAgo(message.timeStamp)}</time>
+                        </div>
+                        <p className="message-text">{message.content}</p>
                       </div>
-                      <p className="message-text">{message.content}</p>
-                    </div>
-                  </article>
-                );
-              })
-            )}
+                    </article>
+                  );
+                })
+              )}
 
-            {activeTypingUser && (
-              <div className="typing-indicator" aria-live="polite">
-                {activeTypingUser} is typing...
-              </div>
-            )}
-          </div>
+              {activeTypingUser && (
+                <div className="typing-indicator" aria-live="polite">
+                  {activeTypingUser} is typing...
+                </div>
+              )}
+            </div>
 
-          <div className="conversation-composer">
-            <input
-              value={input}
-              onChange={handleInputChange}
-              onKeyDown={(event) => event.key === "Enter" && sendMessage()}
-              type="text"
-              className="chat-input"
-              aria-label="Write a message"
-              placeholder={activeTypingUser ? `${activeTypingUser} is typing...` : `Message ${groupId}`}
-            />
-            <button
-              className="send-btn"
-              type="button"
-              onClick={sendMessage}
-              aria-label="Send message"
-              title="Send message"
-            >
-              <MdSend aria-hidden="true" />
-            </button>
+            <div className="conversation-composer">
+              <input
+                value={input}
+                onChange={handleInputChange}
+                onKeyDown={(event) => event.key === "Enter" && sendMessage()}
+                type="text"
+                className="chat-input"
+                aria-label="Write a message"
+                placeholder={activeTypingUser ? `${activeTypingUser} is typing...` : `Message ${groupId}`}
+              />
+              <button
+                className="send-btn"
+                type="button"
+                onClick={sendMessage}
+                aria-label="Send message"
+                title="Send message"
+              >
+                <MdSend aria-hidden="true" />
+              </button>
+            </div>
+          </section>
+        )}
+
+
+        {activeTab === "tab2" && (
+          <div>
+            <h3>Messages</h3>
+            <p>Messages content here</p>
           </div>
-        </section>
+        )}
+
+
+        {activeTab === "tab3" && (
+          <div>
+            <h3>Settings</h3>
+            <p>Settings content here</p>
+          </div>
+        )}
 
         <aside className="room-details" aria-label="Team details">
           <h2>Team details</h2>
