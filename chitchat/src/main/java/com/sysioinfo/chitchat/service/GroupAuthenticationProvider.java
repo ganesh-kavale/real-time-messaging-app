@@ -33,7 +33,7 @@ public class GroupAuthenticationProvider
                 || groupId == null || groupId.isBlank()) {
 
             throw new BadCredentialsException(
-                    "Username and GroupId are required");
+                    "Username and GroupId are required from provider");
         }
 
         // Validate group from MongoDB
@@ -41,7 +41,7 @@ public class GroupAuthenticationProvider
 
         if (group == null) {
             throw new BadCredentialsException(
-                    "Invalid Group ID");
+                    "Invalid Group ID from provider");
         }
 
         // Group exists: authentication successful
