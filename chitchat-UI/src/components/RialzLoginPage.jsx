@@ -65,7 +65,7 @@ export default function RialzLoginPage() {
   const canvasRef = useRef(null);
   const theme = THEMES[themeKey];
   const navigate = useNavigate();
-  const { setGroupId, setCurrentUser, setConnected } = useChatContext();
+  const { setGroupId, setCurrentUser, setConnected, setToken } = useChatContext();
 
   const triggerToast = (message) => {
     setToastMsg(message);
@@ -105,6 +105,8 @@ export default function RialzLoginPage() {
       triggerToast(successMsg);
       setCurrentUser(detail.userName);
       setGroupId(group.groupId);
+      setToken(group.token);
+      localStorage.setItem("accessToken", group.token);
       setConnected(true);
       navigate('/chat');
     } catch (error) {
@@ -129,6 +131,10 @@ export default function RialzLoginPage() {
       triggerToast(successMsg);
       setCurrentUser(detail.userName);
       setGroupId(response.groupId);
+      setToken(response.token);
+      if (response.token) {
+        localStorage.setItem("accessToken", response.token);
+      }
       setConnected(true);
       navigate('/chat');
     } catch (error) {
