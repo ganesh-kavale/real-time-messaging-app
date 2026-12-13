@@ -8,9 +8,13 @@ import {
   CalendarClock,
   Plus,
   User,
+  UserRound,
   Hash,
   CheckCircle2,
   Sparkles,
+  Search,
+  Heart,
+  MapPin,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router';
@@ -378,35 +382,40 @@ return (
     <div className="relative z-10 min-h-screen flex flex-col">
 
       {/* TOP BAR */}
-      <header className="relative z-20 flex items-center justify-between px-6 sm:px-12 pt-6 pb-2">
-        <div className="flex items-center gap-3">
-          <div
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 backdrop-blur-md shadow-lg"
-            style={{ boxShadow: `0 0 20px ${theme.accentSoft}` }}
-          >
-            <Terminal className="h-5 w-5" style={{ color: theme.accent }} />
+      <header className="relative z-20 flex items-center justify-between gap-6 px-6 sm:px-12 pt-5 pb-2">
+        <div className="flex min-w-0 items-center gap-6 xl:gap-9">
+          <div className="flex shrink-0 items-center gap-3">
+            <div
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/25 backdrop-blur-md"
+              style={{ boxShadow: `0 0 20px ${theme.accentSoft}` }}
+              role="img"
+              aria-label="Rialz logo"
+            >
+              <Terminal className="h-6 w-6" style={{ color: theme.accent }} aria-hidden="true" />
+            </div>
+            <span className="font-hero text-2xl font-extrabold tracking-tight text-white">Rialz</span>
           </div>
 
-          <span className="font-hero text-2xl font-extrabold tracking-tight text-white">
-            Rialz
-          </span>
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-gray-100">
+            <a href="#dock-chat" className="transition hover:text-white">Channels</a>
+            <a href="#dock-devlogs" className="transition hover:text-white">DevLogs</a>
+            <a href="#dock-clips" className="transition hover:text-white">Clips</a>
+            <a href="#dock-guilds" className="transition hover:text-white">Guilds</a>
+          </nav>
         </div>
 
-        <div className="flex items-center gap-6">
-          <nav
-            className="hidden lg:flex items-center gap-3 text-sm font-medium"
-            style={{ color: theme.accent }}
-          >
-            <a href="#channels" className="hover:text-white transition">Channels</a>
-            <span className="text-gray-500">•</span>
-            <a href="#snippets" className="hover:text-white transition">Snippets</a>
-            <span className="text-gray-500">•</span>
-            <a href="#streams" className="hover:text-white transition">Streams</a>
-            <span className="text-gray-500">•</span>
-            <a href="#explore" className="hover:text-white transition">Explore</a>
-          </nav>
+        <div className="flex items-center justify-end gap-2 sm:gap-3">
+          <a href="#groupId" aria-label="Find a channel" title="Find a channel" className="grid h-9 w-9 place-items-center text-gray-100 transition hover:text-white">
+            <Search className="h-5 w-5" aria-hidden="true" />
+          </a>
+          <a href="#dock-guilds" aria-label="Communities" title="Communities" className="hidden lg:grid h-9 w-9 place-items-center text-gray-100 transition hover:text-white">
+            <Heart className="h-5 w-5" aria-hidden="true" />
+          </a>
+          <a href="#dock-hackathons" aria-label="Events" title="Events" className="hidden lg:grid h-9 w-9 place-items-center text-gray-100 transition hover:text-white">
+            <MapPin className="h-5 w-5" aria-hidden="true" />
+          </a>
 
-          <div className="flex items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-2.5 py-1.5 backdrop-blur-xl">
+          <div className="hidden sm:flex items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-2.5 py-1.5 backdrop-blur-xl">
             {Object.entries(THEMES).map(([key, item]) => (
               <button
                 key={key}
@@ -429,6 +438,16 @@ return (
               </button>
             ))}
           </div>
+
+          <a href="#userName" className="ml-1 flex items-center gap-2 text-white no-underline" aria-label="Rialz login">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-white/20">
+              <UserRound className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <span className="hidden sm:flex flex-col leading-tight">
+              <span className="text-xs font-semibold">Private account</span>
+              <span className="text-xs text-gray-300">Login</span>
+            </span>
+          </a>
         </div>
       </header>
 
@@ -494,6 +513,7 @@ return (
               return (
                 <button
                   key={item.id}
+                  id={`dock-${item.id}`}
                   type="button"
                   onClick={() => setActiveDock(isSelected ? null : item)}
                   className="group flex flex-col items-center gap-1.5 text-center transition"
