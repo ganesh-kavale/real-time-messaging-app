@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Terminal,
   MessageSquareCode,
   FileCode2,
   PlaySquare,
@@ -321,7 +320,7 @@ export default function RialzLoginPage() {
 
   
 return (
-  <div className="relative min-h-screen w-full overflow-hidden bg-[#080b12] text-gray-100">
+  <div className="rialz-page relative min-h-screen w-full overflow-hidden bg-[#080b12] text-gray-100">
 
     {/* BACKGROUND VIDEO */}
     {/* <video
@@ -377,19 +376,14 @@ return (
     <div className="relative z-10 min-h-screen flex flex-col">
 
       {/* TOP BAR */}
-      <header className="relative z-20 flex items-center justify-between gap-6 px-6 sm:px-12 pt-5 pb-2">
+      <header className="rialz-header relative z-20 flex items-center justify-between gap-6 px-6 sm:px-12 pt-5 pb-2">
         <div className="flex min-w-0 items-center gap-6 xl:gap-9">
-          <div className="flex shrink-0 items-center gap-3">
-            <div
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/25 backdrop-blur-md"
-              style={{ boxShadow: `0 0 20px ${theme.accentSoft}` }}
-              role="img"
-              aria-label="Rialz logo"
-            >
-              <Terminal className="h-6 w-6" style={{ color: theme.accent }} aria-hidden="true" />
-            </div>
-            <span className="font-hero text-2xl font-extrabold tracking-tight text-white">Rialz</span>
-          </div>
+          <img
+            className="rialz-header-logo"
+            src="/rialz-logo.svg"
+            alt="Rialz - Create. Connect. Belong."
+          />
+
 
           <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-gray-100">
             <a href="#dock-chat" className="transition hover:text-white">Channels</a>
@@ -423,7 +417,7 @@ return (
       </header>
 
       {/* MAIN CONTENT */}
-      <main className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col sm:flex-row items-center justify-between gap-8 px-6 sm:px-12 py-8">
+      <main className="rialz-main relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col sm:flex-row items-center justify-between gap-8 px-6 sm:px-12 py-8">
 
         {/* LEFT CONTENT */}
         <div className="flex flex-col justify-between self-stretch py-4 sm:py-8 max-w-md lg:max-w-lg">
@@ -515,7 +509,7 @@ return (
 
         {/* RIGHT SIDE LOGIN CARD */}
         <div className="w-full max-w-[390px] sm:ml-auto shrink-0">
-          <div className="glass-card rounded-[28px] border border-white/20 bg-slate-950/60 p-7 sm:p-8 shadow-2xl backdrop-blur-2xl">
+          <div className="rialz-login-card glass-card rounded-[28px] border border-white/20 p-7 sm:p-8 shadow-2xl backdrop-blur-2xl">
 
             <div className="text-center">
               <h2 className="font-hero text-2xl sm:text-[26px] font-bold tracking-tight text-white">

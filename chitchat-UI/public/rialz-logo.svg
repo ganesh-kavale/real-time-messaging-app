@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 96" role="img" aria-labelledby="title subtitle">
+  <title id="title">Rialz</title>
+  <desc id="subtitle">Innovate. Transform For Next Gen</desc>
+
+  <defs>
+    
+    <style>
+      700&amp;display=swap');
+    </style>
+
+    
+    <linearGradient id="rialzBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4CC3FF" />
+      <stop offset="55%" stop-color="#26A7FF" />
+      <stop offset="100%" stop-color="#1277E8" />
+    </linearGradient>
+
+    
+    <linearGradient id="rialzTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#DCE8FF" />
+    </linearGradient>
+
+    
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  
+  <g fill="none" stroke="url(#rialzBlue)" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    
+    <circle cx="48" cy="48" r="43" stroke-width="5.5" />
+    
+    <path d="M31 32 L47 48 L31 64" stroke-width="6.5" />
+    <path d="M51 32 L67 48 L51 64" stroke-width="6.5" />
+    
+    <path d="M90 74 H124" stroke-width="7" />
+  </g>
+
+  
+  <text x="144" y="61" fill="url(#rialzTextGrad)" font-family="&#39;IBM Plex Sans&#39;, &#39;Segoe UI&#39;, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-1.6">
+    Rialz
+  </text>
+
+  
+  <text x="146" y="83" fill="#B9CBEA" font-family="&#39;IBM Plex Sans&#39;, &#39;Segoe UI&#39;, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.7">
+    INNOVATE. TRANSFORM FOR NEXT GEN.
+  </text>
+</svg>

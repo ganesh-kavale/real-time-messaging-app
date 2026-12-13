@@ -425,13 +425,9 @@ useEffect(() => {
         <a
           className="office-brand"
           href="/"
-          aria-label="Meetin workspace home"
+          aria-label="Rialz workspace home"
         >
-          <span className="office-brand__icon">
-            <FiMessageSquare />
-          </span>
-
-          <span>MEETIN</span>
+          <img className="office-brand__logo" src="/rialz-logo.svg" alt="Rialz - Create. Connect. Belong." />
         </a>
 
         <div className="office-topbar__room">
@@ -806,18 +802,65 @@ useEffect(() => {
 
         {/* REEL N ROLL TAB */}
         {activeTab === "tab2" && (
-          <div>
-            <h3>Messages</h3>
-            <p>Messages content here</p>
-          </div>
+          <section className="office-workspace-view" aria-label="Reel and roll">
+            <header className="workspace-view-header">
+              <div>
+                <p className="workspace-view-eyebrow">TEAM FEED</p>
+                <h1>Reel N Roll</h1>
+              </div>
+              <button type="button" className="workspace-view-action">New update</button>
+            </header>
+
+            <div className="workspace-feed">
+              <article className="workspace-feed-card">
+                <span className="workspace-feed-card__icon"><FiMessageSquare /></span>
+                <div>
+                  <p>Latest activity</p>
+                  <h2>Team conversation</h2>
+                  <span>{messages.length} messages in {groupId}</span>
+                </div>
+              </article>
+
+              <article className="workspace-feed-card">
+                <span className="workspace-feed-card__icon"><FiUsers /></span>
+                <div>
+                  <p>Team</p>
+                  <h2>{totalMembers} members</h2>
+                  <span>Everyone connected to this workspace</span>
+                </div>
+              </article>
+            </div>
+          </section>
         )}
 
         {/* SCROLLS TAB */}
         {activeTab === "tab3" && (
-          <div>
-            <h3>Settings</h3>
-            <p>Settings content here</p>
-          </div>
+          <section className="office-workspace-view" aria-label="Workspace settings">
+            <header className="workspace-view-header">
+              <div>
+                <p className="workspace-view-eyebrow">WORKSPACE</p>
+                <h1>SCROLLS</h1>
+              </div>
+            </header>
+
+            <div className="workspace-settings-list">
+              <div className="workspace-setting-row">
+                <div>
+                  <strong>Team ID</strong>
+                  <span>{groupId}</span>
+                </div>
+                <FiHash />
+              </div>
+
+              <div className="workspace-setting-row">
+                <div>
+                  <strong>Signed in as</strong>
+                  <span>{currentUser}</span>
+                </div>
+                <span className="office-avatar office-avatar--small">{userInitials}</span>
+              </div>
+            </div>
+          </section>
         )}
 
         {/* TEAM DETAILS */}

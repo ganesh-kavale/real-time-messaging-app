@@ -12,7 +12,7 @@ const JoinCreateChatView = ({
   return (
     <div className="group-form-container">
       <div className="group-form-card">
-        <p className="group-form-eyebrow">WELCOME TO MEETIN</p>
+        <p className="group-form-eyebrow">WELCOME TO RIALZ</p>
         <h2 className="group-form-title">Let's get together.</h2>
         <p className="group-form-copy">
           Add your name and join your group, or create a new one.
