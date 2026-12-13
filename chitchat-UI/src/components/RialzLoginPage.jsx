@@ -320,7 +320,7 @@ export default function RialzLoginPage() {
 
   
 return (
-  <div className="rialz-page relative min-h-screen w-full overflow-hidden bg-[#080b12] text-gray-100">
+  <div className="rialz-page relative min-h-screen w-full bg-[#080b12] text-gray-100">
 
     {/* BACKGROUND VIDEO */}
     {/* <video
@@ -342,7 +342,7 @@ return (
 
   {/* BACKGROUND IMAGE */}
   <img
-    src="/google.png"
+    src="/rialz_homepage.png"
     alt="Background"
     className="fixed inset-0 h-full w-full object-cover"
     style={{
@@ -376,7 +376,7 @@ return (
     <div className="relative z-10 min-h-screen flex flex-col">
 
       {/* TOP BAR */}
-      <header className="rialz-header relative z-20 flex items-center justify-between gap-6 px-6 sm:px-12 pt-5 pb-2">
+      <header className="rialz-header relative z-20 flex items-center justify-between gap-6">
         <div className="flex min-w-0 items-center gap-6 xl:gap-9">
           <img
             className="rialz-header-logo"
@@ -420,7 +420,7 @@ return (
       <main className="rialz-main relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col sm:flex-row items-center justify-between gap-8 px-6 sm:px-12 py-8">
 
         {/* LEFT CONTENT */}
-        <div className="flex flex-col justify-between self-stretch py-4 sm:py-8 max-w-md lg:max-w-lg">
+        <div className="rialz-left-content flex flex-col justify-between self-stretch py-4 sm:py-8 max-w-md lg:max-w-lg">
 
           <div className="my-auto">
             <div className="relative inline-block -rotate-3 transform">
@@ -470,7 +470,7 @@ return (
           </div>
 
           {/* FEATURE DOCK */}
-          <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+          <div className="rialz-feature-dock mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
             {DOCK_ITEMS.map((item) => {
               const Icon = item.icon;
               const isSelected = activeDock?.id === item.id;
@@ -508,7 +508,7 @@ return (
         </div>
 
         {/* RIGHT SIDE LOGIN CARD */}
-        <div className="w-full max-w-[390px] sm:ml-auto shrink-0">
+        <div className="rialz-login-column w-full max-w-[390px] sm:ml-auto shrink-0">
           <div className="rialz-login-card glass-card rounded-[28px] border border-white/20 p-7 sm:p-8 shadow-2xl backdrop-blur-2xl">
 
             <div className="text-center">
@@ -666,6 +666,8 @@ return (
           </div>
         </div>
       </main>
+
+      <div className="rialz-bottom-glass" aria-hidden="true" />
 
       {/* TOAST */}
       {toastMsg && (

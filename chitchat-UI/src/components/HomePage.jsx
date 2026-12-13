@@ -1,8 +1,20 @@
-import { ArrowUpRight, Menu } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Search, Heart, MapPin, UserRound, Menu, X } from "lucide-react";
 import { Link } from "react-router";
 import "../css/home-page.css";
 
 const HomePage = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const closeMenu = (event) => {
+      if (event.key === "Escape") setIsMobileMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", closeMenu);
+    return () => window.removeEventListener("keydown", closeMenu);
+  }, []);
+
   return (
     <main className="home-page">
       {/* <video
@@ -30,22 +42,56 @@ const HomePage = () => {
 
       <header className="home-header">
         <div className="home-header__identity">
-          {/* <Link className="home-menu-button" to="/channels" aria-label="Open channels">
-            <Menu size={23} strokeWidth={2} aria-hidden="true" />
-          </Link> */}
+          <Link className="home-brand" to="/home" aria-label="Rialz home">
+            <img className="home-brand__logo" src="/rialz-logo.svg" alt="Rialz - Create. Connect. Belong." />
+          </Link>
+
           <nav className="home-nav" aria-label="Main navigation">
             <Link to="/home" aria-current="page">Home</Link>
             <Link to="/channels">Channels</Link>
             <a href="#home-features">About</a>
-            
           </nav>
         </div>
-        <Link className="home-brand" to="/home" aria-label="Rialz home">
-          <img className="home-brand__logo" src="/rialz-logo.svg" alt="Rialz - Create. Connect. Belong." />
-        </Link>
-        <Link className="home-header__action" to="/channels">
-          Join a channel <ArrowUpRight size={16} aria-hidden="true" />
-        </Link>
+
+        <div className="home-header__actions">
+          <button
+            type="button"
+            className="home-header__menu"
+            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="home-mobile-navigation"
+            onClick={() => setIsMobileMenuOpen((open) => !open)}
+          >
+            {isMobileMenuOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
+          </button>
+
+          <Link to="/channels" aria-label="Find a channel" title="Find a channel" className="home-header__icon">
+            <Search size={20} aria-hidden="true" />
+          </Link>
+          <a href="#home-features" aria-label="Communities" title="Communities" className="home-header__icon home-header__icon--desktop">
+            <Heart size={20} aria-hidden="true" />
+          </a>
+          <a href="#home-features" aria-label="Events" title="Events" className="home-header__icon home-header__icon--desktop">
+            <MapPin size={20} aria-hidden="true" />
+          </a>
+          <Link to="/channels" className="home-header__account" aria-label="Rialz login">
+            <span className="home-header__account-icon">
+              <UserRound size={20} aria-hidden="true" />
+            </span>
+            <span className="home-header__account-copy">
+              <strong>Private account</strong>
+              <small>Login</small>
+            </span>
+          </Link>
+        </div>
+
+        {isMobileMenuOpen && (
+          <nav id="home-mobile-navigation" className="home-mobile-menu" aria-label="Mobile navigation">
+            <Link to="/home" aria-current="page" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
+            <Link to="/channels" onClick={() => setIsMobileMenuOpen(false)}>Channels</Link>
+            <a href="#home-features" onClick={() => setIsMobileMenuOpen(false)}>About</a>
+          </nav>
+        )}
       </header>
 
       <section className="home-hero">
