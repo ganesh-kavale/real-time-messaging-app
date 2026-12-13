@@ -9,7 +9,7 @@ const JoinCreateChat = () => {
   const [detail, setDetail] = useState({ groupId: "", userName: "" });
   const [errors, setErrors] = useState({ groupId: "", userName: "" });
 
-  const { setGroupId, setCurrentUser, setConnected } = useChatContext();
+  const { setGroupId, setCurrentUser, setToken, setConnected } = useChatContext();
   const navigate = useNavigate();
 
   const handleFormInputChange = (event) => {
@@ -35,10 +35,11 @@ const JoinCreateChat = () => {
     if (!validateForm()) return;
     try {
       const group = await joinChatApi(detail);
-      toast.success("Joined team successfully");
+      toast.success("Joined team successfully" + group);
       setCurrentUser(detail.userName);
       setGroupId(group.groupId);
       setConnected(true);
+      setToken(group.token);
       navigate("/chat");
     } catch (error) {
       toast.error(error?.status === 400 ? error.response?.data || "Bad Request" : "Error joining team");
