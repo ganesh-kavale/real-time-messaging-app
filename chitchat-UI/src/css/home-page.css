@@ -7,7 +7,7 @@
   display: flex;
   min-height: 100svh;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
   isolation: isolate;
   background: #111;
   color: var(--home-ink);
@@ -36,8 +36,9 @@
 }
 
 .home-header {
-  position: relative;
-  z-index: 1;
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   width: min(92%, 1740px);
   min-height: 96px;

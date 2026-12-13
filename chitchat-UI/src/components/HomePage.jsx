@@ -19,13 +19,14 @@ const HomePage = () => {
 
       <header className="home-header">
         <div className="home-header__identity">
-          <Link className="home-menu-button" to="/channels" aria-label="Open channels">
+          {/* <Link className="home-menu-button" to="/channels" aria-label="Open channels">
             <Menu size={23} strokeWidth={2} aria-hidden="true" />
-          </Link>
+          </Link> */}
           <nav className="home-nav" aria-label="Main navigation">
             <Link to="/home" aria-current="page">Home</Link>
             <Link to="/channels">Channels</Link>
             <a href="#home-features">About</a>
+            
           </nav>
         </div>
         <Link className="home-brand" to="/home" aria-label="Meetin home">
