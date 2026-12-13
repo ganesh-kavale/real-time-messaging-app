@@ -5,7 +5,7 @@ import "../css/home-page.css";
 const HomePage = () => {
   return (
     <main className="home-page">
-      <video
+      {/* <video
         className="home-page__video"
         autoPlay
         loop
@@ -14,7 +14,18 @@ const HomePage = () => {
         aria-hidden="true"
       >
         <source src="/video/hero.mp4" type="video/mp4" />
-      </video>
+      </video> */}
+  {/* BACKGROUND IMAGE */}
+  <img
+    src="/rialz_homepage.png"
+    alt="Background"
+    className="fixed inset-0 h-full w-full object-cover"
+    style={{
+      zIndex: 0,
+      pointerEvents: 'none',
+    }}
+  />
+
       <div className="home-page__veil" aria-hidden="true" />
 
       <header className="home-header">

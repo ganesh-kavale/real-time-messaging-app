@@ -21,44 +21,24 @@ import { useNavigate } from 'react-router';
 import { createRoomApi, joinChatApi } from '../services/RoomService';
 import useChatContext from '../context/ChatContext';
 
-const THEMES = {
-  cyan: {
-    label: 'Slate + Cyan',
-    accent: '#38BDF8',
-    accentSoft: 'rgba(56, 189, 248, 0.16)',
-    btnGradient: 'linear-gradient(90deg, #334155 0%, #0284C7 55%, #38BDF8 100%)',
-    shadow: '0 8px 24px -4px rgba(56, 189, 248, 0.38)',
-    stroke: '#38BDF8',
-  },
-  violet: {
-    label: 'Slate + Violet',
-    accent: '#e18deb',
-    accentSoft: 'rgba(167, 139, 250, 0.16)',
-    btnGradient: 'linear-gradient(90deg, #374151 0%, #6D28D9 55%, #A78BFA 100%)',
-    shadow: '0 8px 24px -4px rgba(167, 139, 250, 0.38)',
-    stroke: '#A78BFA',
-  },
-  mono: {
-    label: 'Pure Gray',
-    accent: '#E5E7EB',
-    accentSoft: 'rgba(229, 231, 235, 0.12)',
-    btnGradient: 'linear-gradient(90deg, #1F2937 0%, #4B5563 55%, #9CA3AF 100%)',
-    shadow: '0 8px 24px -4px rgba(255, 255, 255, 0.15)',
-    stroke: '#D1D5DB',
-  },
+const BLUE_THEME = {
+  accent: '#3B82F6',
+  accentSoft: 'rgba(59, 130, 246, 0.18)',
+  btnGradient: 'linear-gradient(90deg, #1E3A8A 0%, #2563EB 55%, #60A5FA 100%)',
+  shadow: '0 8px 24px -4px rgba(59, 130, 246, 0.42)',
+  stroke: '#60A5FA',
 };
 
 const DOCK_ITEMS = [
-  { id: 'chat', label: 'Chat', icon: MessageSquareCode, desc: 'Real-time dev rooms & pair-debugging channels.' },
+  { id: 'chat', label: 'Discussion?', icon: MessageSquareCode, desc: 'Real-time dev rooms & pair-debugging channels.' },
   { id: 'devlogs', label: 'DevLogs', icon: FileCode2, desc: 'Markdown architecture notes & post-mortems.' },
   { id: 'clips', label: 'Clips', icon: PlaySquare, desc: '60-second UI demos, terminal tricks & anime edits.' },
   { id: 'guilds', label: 'Guilds', icon: Users, desc: 'Squads for Java, React, Rust, AI & Open Source.' },
-  { id: 'hackathons', label: 'Events', icon: CalendarClock, desc: 'Weekend game jams, CTFs & code sprints.' },
+  { id: 'hackathons', label: 'Planned Events?', icon: CalendarClock, desc: 'Weekend game jams, CTFs & code sprints.' },
   { id: 'more', label: '+ More', icon: Plus, desc: 'Dotfiles showcase, API playground & job board.' },
 ];
 
 export default function RialzLoginPage() {
-  const [themeKey, setThemeKey] = useState('cyan');
   const [isCreateMode, setIsCreateMode] = useState(false);
   const [detail, setDetail] = useState({ groupId: '', userName: '' });
   const [errors, setErrors] = useState({ groupId: '', userName: '' });
@@ -67,7 +47,7 @@ export default function RialzLoginPage() {
   const [toastMsg, setToastMsg] = useState(null);
 
   const canvasRef = useRef(null);
-  const theme = THEMES[themeKey];
+  const theme = BLUE_THEME;
   const navigate = useNavigate();
   const { setGroupId, setCurrentUser, setConnected, setToken } = useChatContext();
 
@@ -344,7 +324,7 @@ return (
   <div className="relative min-h-screen w-full overflow-hidden bg-[#080b12] text-gray-100">
 
     {/* BACKGROUND VIDEO */}
-    <video
+    {/* <video
       autoPlay
       loop
       muted
@@ -357,7 +337,22 @@ return (
       }}
     >
       <source src="/google.mp4" type="video/mp4" />
-    </video>
+    </video> */}
+
+
+
+  {/* BACKGROUND IMAGE */}
+  <img
+    src="/google.png"
+    alt="Background"
+    className="fixed inset-0 h-full w-full object-cover"
+    style={{
+      zIndex: 0,
+      pointerEvents: 'none',
+    }}
+  />
+
+
 
     {/* DARK OVERLAY - IMPROVES TEXT VISIBILITY */}
     <div
@@ -414,30 +409,6 @@ return (
           <a href="#dock-hackathons" aria-label="Events" title="Events" className="hidden lg:grid h-9 w-9 place-items-center text-gray-100 transition hover:text-white">
             <MapPin className="h-5 w-5" aria-hidden="true" />
           </a>
-
-          <div className="hidden sm:flex items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-2.5 py-1.5 backdrop-blur-xl">
-            {Object.entries(THEMES).map(([key, item]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setThemeKey(key)}
-                title={item.label}
-                className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition ${
-                  themeKey === key
-                    ? 'bg-white/20 text-white'
-                    : 'text-gray-400 hover:text-white'
-                }`}
-              >
-                <span
-                  className="h-2 w-2 rounded-full"
-                  style={{ backgroundColor: item.accent }}
-                />
-                <span className="hidden sm:inline">
-                  {item.label.split(' ')[2] || 'Gray'}
-                </span>
-              </button>
-            ))}
-          </div>
 
           <a href="#userName" className="ml-1 flex items-center gap-2 text-white no-underline" aria-label="Rialz login">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-white/20">
