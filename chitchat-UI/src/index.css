@@ -51,3 +51,74 @@
   border: 1px solid rgba(255, 255, 255, 0.09);
   backdrop-filter: blur(8px);
 }
+
+.rialz-header-logo {
+  display: block;
+  width: 235px;
+  height: 66px;
+  object-fit: contain;
+}
+
+.rialz-page {
+  isolation: isolate;
+}
+
+.rialz-header {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+}
+
+.rialz-main {
+  min-height: calc(100vh - 86px);
+}
+
+.rialz-login-card {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.68));
+}
+
+.rialz-page input:-webkit-autofill,
+.rialz-page input:-webkit-autofill:hover,
+.rialz-page input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff;
+  box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.96) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.rialz-page button,
+.rialz-page a,
+.rialz-page input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rialz-page button:focus-visible,
+.rialz-page a:focus-visible,
+.rialz-page input:focus-visible {
+  outline: 2px solid #60A5FA;
+  outline-offset: 3px;
+}
+
+.rialz-page ::selection {
+  background: rgba(59, 130, 246, 0.45);
+  color: #ffffff;
+}
+
+@media (max-width: 639px) {
+  .rialz-main {
+    min-height: calc(100vh - 64px);
+  }
+
+  .rialz-login-card {
+    background: rgba(15, 23, 42, 0.82);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rialz-page *,
+  .rialz-page *::before,
+  .rialz-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

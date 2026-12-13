@@ -1,10 +1,10 @@
 .office-chat {
-  --office-ink: #1c3028;
-  --office-muted: #748078;
-  --office-line: #e3e8e2;
+  --office-ink: #172033;
+  --office-muted: #6b7280;
+  --office-line: #e6eaf0;
   --office-paper: #ffffff;
-  --office-canvas: #f5f7f4;
-  --office-green: #2e714f;
+  --office-canvas: #f4f6f9;
+  --office-green: #2563eb;
   display: flex;
   height: 100vh;
   height: 100dvh;
@@ -29,8 +29,8 @@
   align-items: center;
   gap: 30px;
   padding: 0 24px;
-  border-bottom: 1px solid var(--office-line);
-  background: var(--office-paper);
+  border-bottom: 1px solid #dde3ec;
+  background: #ffffff;
 }
 
 .office-brand {
@@ -47,13 +47,20 @@
 
 .office-brand__icon {
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 48px;
+  height: 48px;
   place-items: center;
-  border-radius: 8px;
-  background: #e5f1e8;
-  color: var(--office-green);
+  border-radius: 6px;
+  background: rgba(8, 11, 18, 0.42);
+  color: #38BDF8;
   font-size: 18px;
+}
+
+.office-brand__logo {
+  display: block;
+  width: 235px;
+  height: 66px;
+  object-fit: contain;
 }
 /* =========================================
    TOPBAR ROOM - COMMON STYLES
@@ -285,10 +292,10 @@
   height: 34px;
   flex: 0 0 34px;
   place-items: center;
-  border: 1px solid #dce7dd;
+  border: 1px solid #dbe5f4;
   border-radius: 50%;
-  background: #e8f0e8;
-  color: #315f43;
+  background: #edf4ff;
+  color: #315b96;
   font-size: 12px;
   font-weight: 700;
 }
@@ -328,7 +335,7 @@
   height: calc(100dvh - 68px);
   min-height: 0;
   flex: 1;
-  grid-template-columns: 238px minmax(0, 1fr) 254px;
+  grid-template-columns: 248px minmax(0, 1fr) 264px;
 }
 
 .office-sidebar {
@@ -337,7 +344,7 @@
   flex-direction: column;
   padding: 24px 14px 14px;
   border-right: 1px solid var(--office-line);
-  background: #fbfcfa;
+  background: #f8fafc;
 }
 
 .office-sidebar__section + .office-sidebar__section {
@@ -448,6 +455,141 @@
   min-height: 0;
   flex-direction: column;
   background: #fff;
+}
+
+/* Workspace views */
+.office-workspace-view {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px clamp(20px, 4vw, 48px);
+  background: #fff;
+}
+
+.workspace-view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.workspace-view-header h1 {
+  margin: 4px 0 0;
+  color: var(--office-ink);
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.workspace-view-eyebrow {
+  margin: 0;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.workspace-view-action {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid #1d4ed8;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.workspace-feed {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.workspace-feed-card {
+  display: flex;
+  min-height: 150px;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--office-line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(24, 39, 75, 0.05);
+}
+
+.workspace-feed-card__icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #2563eb;
+}
+
+.workspace-feed-card p {
+  margin: 2px 0 8px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.workspace-feed-card h2 {
+  margin: 0 0 6px;
+  color: var(--office-ink);
+  font-size: 16px;
+}
+
+.workspace-feed-card span:last-child {
+  color: var(--office-muted);
+  font-size: 12px;
+}
+
+.workspace-settings-list {
+  max-width: 720px;
+  border: 1px solid var(--office-line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.workspace-setting-row {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+}
+
+.workspace-setting-row + .workspace-setting-row {
+  border-top: 1px solid var(--office-line);
+}
+
+.workspace-setting-row div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.workspace-setting-row strong {
+  color: var(--office-ink);
+  font-size: 13px;
+}
+
+.workspace-setting-row span {
+  color: var(--office-muted);
+  font-size: 12px;
+}
+
+.workspace-setting-row > svg {
+  color: #94a3b8;
 }
 
 .conversation-header {
@@ -676,10 +818,10 @@
   width: 54px;
   height: 54px;
   place-items: center;
-  border: 1px solid #dfe8de;
-  border-radius: 14px;
-  background: #f2f6f0;
-  color: #437554;
+  border: 1px solid #dbe5f4;
+  border-radius: 12px;
+  background: #f1f5ff;
+  color: #315b96;
   font-size: 24px;
 }
 
@@ -727,8 +869,8 @@
 
 .message-row--self .message-main {
   padding: 9px 12px;
-  border-radius: 6px;
-  background: #f0f6f0;
+  border-radius: 8px;
+  background: #eef4ff;
 }
 
 .message-row--self .message-meta {
@@ -785,8 +927,8 @@
   min-height: 44px;
   flex: 1;
   padding: 0 14px;
-  border: 1px solid #dce3dc;
-  border-radius: 6px;
+  border: 1px solid #d9e0ea;
+  border-radius: 8px;
   outline: none;
   background: #fff;
   color: var(--office-ink);
@@ -799,8 +941,8 @@
 }
 
 .chat-input:focus {
-  border-color: #7ca78a;
-  box-shadow: 0 0 0 3px rgba(46, 113, 79, 0.12);
+  border-color: #93b4ef;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.11);
 }
 
 .send-btn {
@@ -809,9 +951,9 @@
   height: 42px;
   flex: 0 0 42px;
   place-items: center;
-  border: 1px solid #286542;
-  border-radius: 6px;
-  background: #2e714f;
+  border: 1px solid #1d4ed8;
+  border-radius: 8px;
+  background: #2563eb;
   color: #fff;
   cursor: pointer;
   font-size: 19px;
@@ -819,7 +961,7 @@
 }
 
 .send-btn:hover {
-  background: #245e40;
+  background: #1d4ed8;
   transform: translateY(-1px);
 }
 
@@ -827,7 +969,7 @@
   min-width: 0;
   padding: 25px 20px;
   border-left: 1px solid var(--office-line);
-  background: #fbfcfa;
+  background: #f8fafc;
 }
 
 .room-details h2 {
@@ -874,7 +1016,7 @@
 
 .office-chat button:focus-visible,
 .office-brand:focus-visible {
-  outline: 3px solid #8db99a;
+  outline: 3px solid #93b4ef;
   outline-offset: 2px;
 }
 
