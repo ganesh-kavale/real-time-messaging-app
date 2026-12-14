@@ -1,10 +1,31 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Search, Heart, MapPin, UserRound, Menu, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Search,
+  Heart,
+  MapPin,
+  UserRound,
+  Menu,
+  X,
+  Play,
+  Pause,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { Link } from "react-router";
 import "../css/home-page.css";
 
+const CAROUSEL_SLIDES = [
+  { src: "/rialz_homepage.png", alt: "Rialz team collaborating in a modern workspace" },
+  { src: "/rialz_homepage2.png", alt: "Team members discussing ideas around a conference table" },
+  { src: "/google.png", alt: "Rialz team sharing plans in a bright meeting room" },
+  { src: "/rialz-homepage1.webp", alt: "Rialz collaboration workspace with planning boards" },
+];
+
 const HomePage = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isCarouselPlaying, setIsCarouselPlaying] = useState(false);
 
   useEffect(() => {
     const closeMenu = (event) => {
@@ -15,30 +36,74 @@ const HomePage = () => {
     return () => window.removeEventListener("keydown", closeMenu);
   }, []);
 
+  useEffect(() => {
+    if (!isCarouselPlaying) return undefined;
+
+    const intervalId = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % CAROUSEL_SLIDES.length);
+    }, 6000);
+
+    return () => window.clearInterval(intervalId);
+  }, [isCarouselPlaying]);
+
+  const showPreviousSlide = () => {
+    setActiveSlide((current) => (current - 1 + CAROUSEL_SLIDES.length) % CAROUSEL_SLIDES.length);
+  };
+
+  const showNextSlide = () => {
+    setActiveSlide((current) => (current + 1) % CAROUSEL_SLIDES.length);
+  };
+
   return (
     <main className="home-page">
-      {/* <video
-        className="home-page__video"
-        autoPlay
-        loop
-        muted
-        playsInline
-        aria-hidden="true"
-      >
-        <source src="/video/hero.mp4" type="video/mp4" />
-      </video> */}
-  {/* BACKGROUND IMAGE */}
-  <img
-    src="/rialz_homepage.png"
-    alt="Background"
-    className="fixed inset-0 h-full w-full object-cover"
-    style={{
-      zIndex: 0,
-      pointerEvents: 'none',
-    }}
-  />
+      <div className="home-carousel" role="region" aria-label="Rialz product images" aria-roledescription="carousel">
+        {CAROUSEL_SLIDES.map((slide, index) => (
+          <img
+            key={slide.src}
+            className={`home-carousel__slide${activeSlide === index ? " is-active" : ""}`}
+            src={slide.src}
+            alt={slide.alt}
+            aria-hidden={activeSlide !== index}
+          />
+        ))}
+      </div>
 
       <div className="home-page__veil" aria-hidden="true" />
+
+      <div className="home-carousel-controls" aria-label="Carousel controls">
+        <div className="home-carousel-controls__bar">
+          <span className="home-carousel-controls__count">
+            {String(activeSlide + 1).padStart(2, "0")} / {String(CAROUSEL_SLIDES.length).padStart(2, "0")}
+          </span>
+          <button type="button" className="home-carousel-controls__button" onClick={showPreviousSlide} aria-label="Previous image" title="Previous image">
+            <ChevronLeft size={18} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="home-carousel-controls__button home-carousel-controls__play"
+            onClick={() => setIsCarouselPlaying((playing) => !playing)}
+            aria-label={isCarouselPlaying ? "Pause image carousel" : "Play image carousel"}
+            title={isCarouselPlaying ? "Pause carousel" : "Play carousel"}
+          >
+            {isCarouselPlaying ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
+          </button>
+          <button type="button" className="home-carousel-controls__button" onClick={showNextSlide} aria-label="Next image" title="Next image">
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
+        </div>
+        <div className="home-carousel-controls__dots" aria-label="Choose an image">
+          {CAROUSEL_SLIDES.map((slide, index) => (
+            <button
+              key={slide.src}
+              type="button"
+              className={`home-carousel-controls__dot${activeSlide === index ? " is-active" : ""}`}
+              onClick={() => setActiveSlide(index)}
+              aria-label={`Show image ${index + 1}`}
+              aria-current={activeSlide === index ? "true" : undefined}
+            />
+          ))}
+        </div>
+      </div>
 
       <header className="home-header">
         <div className="home-header__identity">

@@ -14,25 +14,122 @@
   font-family: 'DM Sans', sans-serif;
 }
 
-.home-page__video,
+.home-carousel,
 .home-page__veil {
-  position: absolute;
-  z-index: -2;
+  position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
-.home-page__video {
+.home-carousel {
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home-carousel__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center;
+  opacity: 0;
+  transform: scale(1.015);
+  transition: opacity 700ms ease, transform 6s ease;
+}
+
+.home-carousel__slide.is-active {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .home-page__veil {
-  z-index: -1;
+  z-index: 1;
   background:
     linear-gradient(90deg, rgba(22, 15, 11, 0.84) 0%, rgba(31, 23, 18, 0.58) 57%, rgba(31, 23, 18, 0.42) 100%),
     linear-gradient(0deg, rgba(22, 15, 11, 0.52), rgba(22, 15, 11, 0.12));
+  pointer-events: none;
+}
+
+.home-carousel-controls {
+  position: absolute;
+  z-index: 10;
+  top: 104px;
+  right: clamp(24px, 4vw, 48px);
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+}
+
+.home-carousel-controls__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.68);
+  color: #fff;
+}
+
+.home-carousel-controls__count {
+  min-width: 46px;
+  padding: 0 7px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.home-carousel-controls__button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.home-carousel-controls__button:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.home-carousel-controls__play {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.home-carousel-controls__dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.home-carousel-controls__dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.46);
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.home-carousel-controls__dot.is-active {
+  background: #fff;
+  transform: scale(1.25);
 }
 
 .home-header {
@@ -290,6 +387,8 @@
 }
 
 .home-hero {
+  position: relative;
+  z-index: 2;
   display: grid;
   width: min(92%, 1740px);
   min-height: calc(100svh - 96px);
@@ -395,9 +494,10 @@
 
 .home-feature-list__title {
   margin: 0 0 18px;
-  color: #3a2a20;
+  color: #f8fafc;
   font-size: clamp(34px, 4vw, 58px);
   line-height: 1.05;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.4);
 }
 
 .home-feature-card {
@@ -440,19 +540,20 @@
 }
 
 .home-feature-card__index {
-  color: #5a3d2b;
+  color: #8bd5ff;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
 
 .home-feature-card__copy strong {
+  color: #f8fafc;
   font-size: 15px;
   line-height: 1.25;
 }
 
 .home-feature-card__copy > span:last-child {
-  color: #5a3d2b;
+  color: rgba(248, 250, 252, 0.84);
   font-size: 12px;
   line-height: 1.4;
 }
@@ -461,12 +562,17 @@
   position: absolute;
   top: 16px;
   right: 16px;
-  color: #5a3d2b;
+  color: #8bd5ff;
 }
 
 .home-page a:focus-visible {
   outline: 2px solid #c4a484;
   outline-offset: 4px;
+}
+
+.home-page button:focus-visible {
+  outline: 2px solid #c4a484;
+  outline-offset: 3px;
 }
 
 @keyframes home-rise {
@@ -499,6 +605,11 @@
 }
 
 @media (max-width: 820px) {
+  .home-carousel-controls {
+    top: 96px;
+    right: 24px;
+  }
+
   .home-header__menu,
   .home-mobile-menu {
     display: grid;
@@ -600,6 +711,22 @@
 }
 
 @media (max-width: 620px) {
+  .home-carousel-controls {
+    top: 86px;
+    right: 16px;
+    gap: 7px;
+  }
+
+  .home-carousel-controls__bar {
+    gap: 3px;
+    padding: 4px;
+  }
+
+  .home-carousel-controls__button {
+    width: 32px;
+    height: 32px;
+  }
+
   .home-header {
     width: 100%;
     height: 72px;
@@ -717,9 +844,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .home-carousel__slide,
   .home-hero__copy,
   .home-portrait {
     animation: none;
+    transition: none;
   }
 
   .home-hero__cta {
